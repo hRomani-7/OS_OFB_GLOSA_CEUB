@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> Emitida: gestor emite
+    Emitida --> RecebidaProv: fiscal recebe provisoriamente
+    RecebidaProv --> EmCorrecao: fiscal ou gestor devolve (exige não conformidade)
+    EmCorrecao --> RecebidaProv: contratada reapresenta
+    RecebidaProv --> RecebidaDef: fiscal recebe definitivamente
+    RecebidaDef --> Faturamento: gestor autoriza (líquido > 0)
+    Faturamento --> [*]
+    RecebidaProv: Recebida provisoriamente
+    EmCorrecao: Em correção
+    RecebidaDef: Recebida definitivamente
+    Faturamento: Faturamento autorizado

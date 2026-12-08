@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar · Glosa Rastreável{% endblock %}
+{% block conteudo %}
+<h1>Entrar</h1>
+<form method="post" class="cartao">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Login <input name="login" autocomplete="username" required maxlength="40"></label>
+  <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
+  <button type="submit">Entrar</button>
+</form>
+{% endblock %}

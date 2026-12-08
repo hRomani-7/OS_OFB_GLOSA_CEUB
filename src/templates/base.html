@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Glosa Rastreável{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <strong>Glosa Rastreável</strong>
+  {% if usuario_atual() %}
+  <nav>
+    <a href="{{ url_for('web.listar') }}">Ordens</a>
+    <a href="{{ url_for('web.painel') }}">Painel</a>
+    <span class="usuario">{{ usuario_atual().nome }} ({{ usuario_atual().perfil }})</span>
+    <form method="post" action="{{ url_for('web.logout') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="link">Sair</button>
+    </form>
+  </nav>
+  {% endif %}
+</header>
+<main>
+  {% with mensagens = get_flashed_messages() %}{% for m in mensagens %}<p class="aviso">{{ m }}</p>{% endfor %}{% endwith %}
+  {% block conteudo %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Ordens · Glosa Rastreável{% endblock %}
+{% block conteudo %}
+<h1>Ordens de Serviço / Fornecimento</h1>
+{% if usuario.perfil == 'gestor' %}<p><a class="botao" href="{{ url_for('web.nova') }}">Nova OS/OFB</a></p>{% endif %}
+<table>
+  <thead><tr><th>#</th><th>Objeto</th><th>Valor</th><th>Glosado</th><th>Líquido</th><th>Estado</th><th>Contrato</th></tr></thead>
+  <tbody>
+  {% for o in ordens %}
+    <tr><td><a href="{{ url_for('web.detalhe', ordem_id=o.id) }}">{{ o.id }}</a></td><td>{{ o.objeto }}</td><td>{{ o.valor_centavos | brl }}</td><td>{{ o.total_glosado | brl }}</td><td>{{ o.valor_liquido_centavos | brl }}</td><td>{{ o.estado }}</td><td>{{ o.contrato.numero }}</td></tr>
+  {% else %}
+    <tr><td colspan="7">Nenhuma ordem emitida.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

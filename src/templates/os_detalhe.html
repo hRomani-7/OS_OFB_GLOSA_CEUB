@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block titulo %}OS {{ ordem.id }} · Glosa Rastreável{% endblock %}
+{% block conteudo %}
+<p><a href="{{ url_for('web.listar') }}">&larr; Ordens</a></p>
+<h1>OS/OFB {{ ordem.id }} — {{ ordem.objeto }}</h1>
+{% if erro %}<p class="aviso" role="alert">{{ erro }}</p>{% endif %}
+<div class="grade">
+  <section class="cartao">
+    <p>Estado: <span class="estado">{{ ordem.estado }}</span></p>
+    <p>Contrato: {{ ordem.contrato.numero }} — {{ ordem.contrato.contratada }}</p>
+    <p>Valor da OS: {{ ordem.valor_centavos | brl }}</p>
+    <p>Total glosado: {{ ordem.total_glosado | brl }}</p>
+    <p><strong>Valor líquido faturável: {{ ordem.valor_liquido_centavos | brl }}</strong></p>
+    {% if ordem.nao_conformidade %}<p>Não conformidade registrada: <em>{{ ordem.nao_conformidade }}</em></p>{% endif %}
+  </section>
+
+  <section class="cartao">
+    <h2>Ações</h2>
+    {% for acao, rotulo in acoes %}
+      <form method="post" action="{{ url_for('web.executar_acao', ordem_id=ordem.id, acao=acao) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if acao == 'devolver_para_correcao' %}
+          <label>Não conformidade (obrigatória)
+            <textarea name="nao_conformidade" rows="3" maxlength="1000" required></textarea></label>
+        {% endif %}
+        <button type="submit">{{ rotulo }}</button>
+      </form>
+    {% else %}
+      <p class="vazio">Nenhuma ação disponível para o seu perfil neste estado.</p>
+    {% endfor %}
+  </section>
+
+  {% if pode_glosar %}
+  <section class="cartao">
+    <h2>Aplicar glosa</h2>
+    <form method="post" action="{{ url_for('web.aplicar_glosa', ordem_id=ordem.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Valor da glosa (R$) <input name="valor" inputmode="decimal" required></label>
+      <label>Motivo <textarea name="motivo" rows="3" maxlength="1000" required></textarea></label>
+      <button type="submit" class="perigo">Aplicar glosa</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+
+<h2>Glosas</h2>
+<table>
+  <thead><tr><th>#</th><th>Valor</th><th>Motivo</th><th>Em</th></tr></thead>
+  <tbody>
+  {% for g in ordem.glosas %}<tr><td>{{ g.id }}</td><td>{{ g.valor_centavos | brl }}</td><td>{{ g.motivo }}</td><td>{{ g.criado_em }}</td></tr>
+  {% else %}<tr><td colspan="4" class="vazio">Sem glosas.</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<h2>Histórico</h2>
+<table>
+  <thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>De → Para</th><th>Observação</th></tr></thead>
+  <tbody>
+  {% for e in ordem.eventos %}<tr><td>{{ e.criado_em }}</td><td>{{ e.usuario.nome }}</td><td>{{ e.acao }}</td><td>{{ e.de_estado }} → {{ e.para_estado }}</td><td>{{ e.observacao or '' }}</td></tr>
+  {% else %}<tr><td colspan="5" class="vazio">Sem eventos.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

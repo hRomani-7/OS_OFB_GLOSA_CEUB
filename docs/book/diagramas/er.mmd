@@ -1,0 +1,12 @@
+erDiagram
+    CONTRATO ||--o{ ORDEM : possui
+    CONTRATO ||--o{ USUARIO : "prende contratada"
+    ORDEM ||--o{ GLOSA : recebe
+    ORDEM ||--o{ EVENTO : registra
+    USUARIO ||--o{ GLOSA : aplica
+    USUARIO ||--o{ EVENTO : executa
+    CONTRATO { int id PK string numero UK string contratada }
+    USUARIO { int id PK string login UK string perfil string senha_hash int contrato_id FK }
+    ORDEM { int id PK string objeto int valor_centavos string estado text nao_conformidade int contrato_id FK }
+    GLOSA { int id PK int ordem_id FK int valor_centavos text motivo int usuario_id FK }
+    EVENTO { int id PK int ordem_id FK string acao string de_estado string para_estado text observacao int usuario_id FK }

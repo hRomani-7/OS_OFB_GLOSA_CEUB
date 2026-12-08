@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Painel · Glosa Rastreável{% endblock %}
+{% block conteudo %}
+<h1>Painel de OS/OFB</h1>
+<p class="vazio">Os dados abaixo vêm de <code>GET /api/v1/os</code> (sem acesso direto ao banco).</p>
+<label>Filtrar por estado
+  <select id="filtro-estado"><option value="">Todos</option></select>
+</label>
+<p id="resumo" aria-live="polite"></p>
+<table>
+  <thead><tr><th>#</th><th>Objeto</th><th>Estado</th><th>Valor</th><th>Líquido</th><th>Contrato</th></tr></thead>
+  <tbody id="corpo"></tbody>
+</table>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='painel.js') }}"></script>{% endblock %}

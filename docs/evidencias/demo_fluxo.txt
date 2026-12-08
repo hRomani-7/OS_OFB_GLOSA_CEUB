@@ -1,0 +1,100 @@
+1) Gestor emite a OS
+  POST /os/nova                                   -> HTTP 302
+2) Fiscal recebe provisoriamente
+  POST /os/1/acao/receber_provisorio              -> HTTP 302
+3) Glosa SEM não conformidade (deve falhar)
+  POST /os/1/glosa                                -> HTTP 422
+4) Devolução SEM não conformidade (deve falhar)
+  POST /os/1/acao/devolver_para_correcao          -> HTTP 422
+5) Fiscal devolve COM não conformidade
+  POST /os/1/acao/devolver_para_correcao          -> HTTP 302
+6) Contratada reapresenta
+  POST /os/1/acao/reapresentar                    -> HTTP 302
+7) Fiscal aplica glosa de R$ 300,00
+  POST /os/1/glosa                                -> HTTP 302
+8) Glosa acima do valor (deve falhar)
+  POST /os/1/glosa                                -> HTTP 422
+9) Fiscal recebe definitivamente
+  POST /os/1/acao/receber_definitivo              -> HTTP 302
+10) Fiscal tenta faturar (deve falhar)
+[2026-12-07 18:38:46,397] WARNING in seguranca: seguranca evento=acao_nao_autorizada ip=127.0.0.1 usuario='fiscal' ordem='1'
+  POST /os/1/acao/autorizar_faturamento           -> HTTP 403
+11) Gestor autoriza o faturamento
+  POST /os/1/acao/autorizar_faturamento           -> HTTP 302
+
+GET /api/v1/os/1 (como fiscal):
+{
+  "item": {
+    "contrato": {
+      "contratada": "Empresa Exemplo Ltda",
+      "numero": "01/2026"
+    },
+    "criado_em": "2026-12-07T21:38:46",
+    "estado": "Faturamento autorizado",
+    "eventos": [
+      {
+        "acao": "receber_provisorio",
+        "criado_em": "2026-12-07T21:38:46",
+        "de": "Emitida",
+        "observacao": null,
+        "para": "Recebida provisoriamente",
+        "por": "Fiscal Técnico"
+      },
+      {
+        "acao": "devolver_para_correcao",
+        "criado_em": "2026-12-07T21:38:46",
+        "de": "Recebida provisoriamente",
+        "observacao": "Relatório sem a seção de testes exigida no termo.",
+        "para": "Em correção",
+        "por": "Fiscal Técnico"
+      },
+      {
+        "acao": "reapresentar",
+        "criado_em": "2026-12-07T21:38:46",
+        "de": "Em correção",
+        "observacao": null,
+        "para": "Recebida provisoriamente",
+        "por": "Preposto da Empresa Exemplo"
+      },
+      {
+        "acao": "aplicar_glosa",
+        "criado_em": "2026-12-07T21:38:46",
+        "de": "Recebida provisoriamente",
+        "observacao": "R$ 300,00: Seção de testes entregue incompleta após correção.",
+        "para": "Recebida provisoriamente",
+        "por": "Fiscal Técnico"
+      },
+      {
+        "acao": "receber_definitivo",
+        "criado_em": "2026-12-07T21:38:46",
+        "de": "Recebida provisoriamente",
+        "observacao": null,
+        "para": "Recebida definitivamente",
+        "por": "Fiscal Técnico"
+      },
+      {
+        "acao": "autorizar_faturamento",
+        "criado_em": "2026-12-07T21:38:46",
+        "de": "Recebida definitivamente",
+        "observacao": null,
+        "para": "Faturamento autorizado",
+        "por": "Gestora do Contrato"
+      }
+    ],
+    "glosas": [
+      {
+        "criado_em": "2026-12-07T21:38:46",
+        "id": 1,
+        "motivo": "Seção de testes entregue incompleta após correção.",
+        "valor_centavos": 30000
+      }
+    ],
+    "id": 1,
+    "nao_conformidade": "Relatório sem a seção de testes exigida no termo.",
+    "objeto": "Relatório técnico de segurança",
+    "total_glosado_centavos": 30000,
+    "valor_centavos": 150000,
+    "valor_liquido_centavos": 120000
+  },
+  "versao": "v1"
+}

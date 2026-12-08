@@ -1,0 +1,12 @@
+# Reprodução em clone limpo — 2026-12-08 00:12 — Python 3.13.18
+$ git clone <repo> && cd OS_OFB_GLOSA_CEUB
+12c6aec docs: Book completo (Fichas 14 a 20), diagramas, evidencias e roteiro de defesa
+$ python -m venv .venv && pip install -r requirements.txt
+$ python -m pytest
+.............................................................            [100%]
+205 passed in 2.37s
+$ cd src && OSOFB_SEED_PASSWORD=*** python app.py &
+GET /login -> HTTP 200
+GET /os (sem login) -> HTTP 302
+GET /api/v1/os (sem login) -> HTTP 401
+Servidor encerrado; reiniciar preserva src/instance/os_ofb.db (coberto por test_ordem_persiste_apos_reiniciar).

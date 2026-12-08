@@ -1,0 +1,7 @@
+flowchart TB
+    U[Navegador: telas HTML + painel.js] --> W[web.py e api.py<br/>rotas: só orquestram]
+    W --> S[seguranca.py<br/>sessão, CSRF, perfis, cabeçalhos]
+    W --> R[servicos.py<br/>regra de negócio pura - ADR-001]
+    W --> M[models.py<br/>SQLAlchemy]
+    M --> D[(SQLite)]
+    R -. sem dependência .- M

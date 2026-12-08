@@ -1,0 +1,13 @@
+A01 GET /os sem login ........ HTTP 302 (redireciona ao login)
+A01/A08 POST sem login/CSRF .... HTTP 400 (recusado: token CSRF ausente)
+A02 cabeçalho Content-Security-Policy   : default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self'; base-uri 'none'
+A02 cabeçalho X-Content-Type-Options    : nosniff
+A02 cabeçalho X-Frame-Options           : DENY
+A02 cabeçalho Referrer-Policy           : no-referrer
+A02 cabeçalho Cache-Control             : no-store
+A02 SECRET_KEY ................ vem de OSOFB_SECRET_KEY ou de instance/secret_key (fora do Git)
+A02 debug no __main__ ......... False (só liga com OSOFB_DEBUG=1)
+A10 contrato inexistente ......  HTTP 200 (volta ao formulário com mensagem)
+A10 valor '1e400' .............  HTTP 200 (volta ao formulário com mensagem)
+A04 usuários/senhas ........... tabela Usuario com hash (scrypt) e login por perfil
+A09 trilha de auditoria ....... tabela Evento + logs de segurança (login_falhou, acesso_negado)

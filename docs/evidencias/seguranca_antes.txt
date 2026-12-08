@@ -1,0 +1,13 @@
+A01 GET /os sem login ........ HTTP 200 (sem autenticação)
+A01/A08 POST sem login/CSRF .... HTTP 302 (aceita: sem autenticação e sem token CSRF)
+A02 cabeçalho Content-Security-Policy   : AUSENTE
+A02 cabeçalho X-Content-Type-Options    : AUSENTE
+A02 cabeçalho X-Frame-Options           : AUSENTE
+A02 cabeçalho Referrer-Policy           : AUSENTE
+A02 cabeçalho Cache-Control             : AUSENTE
+A02 SECRET_KEY ................ 'troque-em-producao' (fixa no código)
+A02 debug no __main__ ......... True
+A10 contrato inexistente ......  HTTP 302 (sem validação de existência do contrato)
+A10 valor '1e400' .............  HTTP 302
+A04 usuários/senhas ........... tabela Usuario inexistente
+A09 trilha de auditoria ....... inexistente
